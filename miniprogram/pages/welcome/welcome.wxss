@@ -1,0 +1,251 @@
+/* pages/welcome/welcome.wxss - 字号加大、同行标签+虚化占位、下拉样式 */
+.welcome-container {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  padding: 32rpx var(--spacing-xl);
+  padding-bottom: 24rpx;
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-container {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  padding: 36rpx 36rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-lg);
+  flex-shrink: 0;
+}
+
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 标签：字号加大 */
+.form-label {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+.required {
+  color: #ff4444;
+}
+
+/* 第一行：昵称 与 请输入您的昵称 同一行，标签加粗，占位虚化 */
+.form-row-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 16rpx;
+}
+
+.form-label-inline {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.form-input-inline {
+  flex: 1;
+  min-width: 0;
+  font-size: 34rpx;
+  font-weight: 400;
+  color: var(--text-primary);
+  padding: 24rpx 0;
+  border: none;
+  border-bottom: 2rpx solid var(--border-color);
+  background: transparent;
+  border-radius: 0;
+}
+
+.form-input-inline:focus {
+  border-bottom-color: var(--primary-color);
+}
+
+.form-inline-value {
+  flex: 1;
+  min-width: 0;
+}
+
+.picker-inline {
+  padding: 20rpx 16rpx;
+  min-height: 72rpx;
+}
+
+/* 占位：加深灰色、行高与输入框一致，避免被裁切只露半截 */
+.placeholder-faded {
+  color: #666;
+  font-size: 34rpx;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* 下拉展示框（与输入框统一视觉） */
+.picker-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 28rpx 24rpx;
+  font-size: 34rpx;
+  border: 2rpx solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-secondary);
+  box-sizing: border-box;
+}
+
+.picker-text {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.picker-placeholder {
+  color: #666;
+  font-weight: 400;
+}
+
+.picker-arrow {
+  font-size: 24rpx;
+  color: #666;
+  margin-left: 16rpx;
+}
+
+/* 输入框 - 字号加大，留足行高与内边距，避免占位符被裁切只露半截 */
+.form-input {
+  width: 100%;
+  min-height: 96rpx;
+  padding: 32rpx 24rpx;
+  border: 2rpx solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 34rpx;
+  font-weight: 400;
+  line-height: 1.6;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4rpx rgba(76, 175, 80, 0.1);
+}
+
+.form-hint {
+  display: block;
+  font-size: 30rpx;
+  color: #666;
+  margin-top: 12rpx;
+  padding-left: 4rpx;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 24rpx;
+  border: 2rpx solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 34rpx;
+  font-weight: 400;
+  line-height: 1.5;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  transition: all 0.3s ease;
+}
+
+.form-textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4rpx rgba(76, 175, 80, 0.1);
+}
+
+.submit-container {
+  padding: 0 40rpx;
+  flex-shrink: 0;
+}
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: white;
+  font-size: 34rpx;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  padding: 32rpx;
+  border: none;
+  letter-spacing: 0.5rpx;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+}
+
+.submit-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: var(--shadow-sm);
+  opacity: 0.9;
+}
+
+/* 自定义选择器弹层：选项字号加大，易读 */
+.picker-sheet-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+}
+
+.picker-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  z-index: 1001;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.picker-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.picker-sheet-cancel {
+  font-size: 32rpx;
+  color: #666;
+}
+
+.picker-sheet-confirm {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.picker-sheet-view {
+  height: 420rpx;
+  width: 100%;
+}
+
+.picker-sheet-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.5;
+}

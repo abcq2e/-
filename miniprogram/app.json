@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/recommendation/recommendation",
+    "pages/splash/splash",
+    "pages/welcome/welcome",
+    "pages/camera/camera",
+    "pages/recognition/recognition",
+    "pages/profile/profile",
+    "pages/profile/edit/edit",
+    "pages/profile/record-detail/record-detail",
+    "pages/profile/weekly-report/weekly-report",
+    "pages/profile/records-list/records-list",
+    "pages/profile/user-profile/user-profile",
+    "pages/profile/nutrition-tracking/nutrition-tracking"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#27AE60",
+    "navigationBarTitleText": "",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF8F0",
+    "backgroundColorTop": "#FFF8F0",
+    "backgroundColorBottom": "#FFF8F0"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#7A7E83",
+    "selectedColor": "#4CAF50",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/recommendation/recommendation",
+        "text": "餐食推荐"
+      },
+      {
+        "pagePath": "pages/camera/camera",
+        "text": "拍照"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,247 @@
+<!--pages/profile/nutrition-tracking/nutrition-tracking.wxml-->
+<view class="nutrition-tracking-container">
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === 'daily' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="daily"
+    >
+      <text>每日统计</text>
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'weekly' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="weekly"
+    >
+      <text>每周统计</text>
+    </view>
+  </view>
+
+  <!-- 每日统计 -->
+  <view wx:if="{{currentTab === 'daily'}}" class="daily-section">
+    <!-- 日期选择 -->
+    <view class="date-selector">
+      <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+        <view class="picker-view">
+          <text class="date-text">{{selectedDate}}</text>
+          <text class="icon icon-arrow-down"></text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 营养概览卡片 -->
+    <view class="nutrition-cards">
+      <!-- 卡路里 -->
+      <view class="nutrition-card calories">
+        <view class="card-header">
+          <text class="card-title">卡路里</text>
+          <text class="card-progress">{{getProgress(dailyNutrition.calories, nutritionGoal.calories)}}%</text>
+        </view>
+        <view class="card-content">
+          <text class="card-value">{{dailyNutrition.calories}}</text>
+          <text class="card-unit">kcal</text>
+        </view>
+        <view class="card-goal">目标: {{nutritionGoal.calories}} kcal</view>
+        <view class="progress-bar">
+          <view 
+            class="progress-fill" 
+            style="width: {{getProgress(dailyNutrition.calories, nutritionGoal.calories)}}%"
+          ></view>
+        </view>
+      </view>
+
+      <!-- 蛋白质 -->
+      <view class="nutrition-card protein">
+        <view class="card-header">
+          <text class="card-title">蛋白质</text>
+          <text class="card-progress">{{getProgress(dailyNutrition.protein, nutritionGoal.protein)}}%</text>
+        </view>
+        <view class="card-content">
+          <text class="card-value">{{dailyNutrition.protein}}</text>
+          <text class="card-unit">g</text>
+        </view>
+        <view class="card-goal">目标: {{nutritionGoal.protein}} g</view>
+        <view class="progress-bar">
+          <view 
+            class="progress-fill" 
+            style="width: {{getProgress(dailyNutrition.protein, nutritionGoal.protein)}}%"
+          ></view>
+        </view>
+      </view>
+
+      <!-- 脂肪 -->
+      <view class="nutrition-card fat">
+        <view class="card-header">
+          <text class="card-title">脂肪</text>
+          <text class="card-progress">{{getProgress(dailyNutrition.fat, nutritionGoal.fat)}}%</text>
+        </view>
+        <view class="card-content">
+          <text class="card-value">{{dailyNutrition.fat}}</text>
+          <text class="card-unit">g</text>
+        </view>
+        <view class="card-goal">目标: {{nutritionGoal.fat}} g</view>
+        <view class="progress-bar">
+          <view 
+            class="progress-fill" 
+            style="width: {{getProgress(dailyNutrition.fat, nutritionGoal.fat)}}%"
+          ></view>
+        </view>
+      </view>
+
+      <!-- 碳水化合物 -->
+      <view class="nutrition-card carbs">
+        <view class="card-header">
+          <text class="card-title">碳水化合物</text>
+          <text class="card-progress">{{getProgress(dailyNutrition.carbs, nutritionGoal.carbs)}}%</text>
+        </view>
+        <view class="card-content">
+          <text class="card-value">{{dailyNutrition.carbs}}</text>
+          <text class="card-unit">g</text>
+        </view>
+        <view class="card-goal">目标: {{nutritionGoal.carbs}} g</view>
+        <view class="progress-bar">
+          <view 
+            class="progress-fill" 
+            style="width: {{getProgress(dailyNutrition.carbs, nutritionGoal.carbs)}}%"
+          ></view>
+        </view>
+      </view>
+
+      <!-- 纤维素 -->
+      <view class="nutrition-card fiber">
+        <view class="card-header">
+          <text class="card-title">纤维素</text>
+          <text class="card-progress">{{getProgress(dailyNutrition.fiber, nutritionGoal.fiber)}}%</text>
+        </view>
+        <view class="card-content">
+          <text class="card-value">{{dailyNutrition.fiber}}</text>
+          <text class="card-unit">g</text>
+        </view>
+        <view class="card-goal">目标: {{nutritionGoal.fiber}} g</view>
+        <view class="progress-bar">
+          <view 
+            class="progress-fill" 
+            style="width: {{getProgress(dailyNutrition.fiber, nutritionGoal.fiber)}}%"
+          ></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每周统计 -->
+  <view wx:if="{{currentTab === 'weekly'}}" class="weekly-section">
+    <!-- 周选择 -->
+    <view class="week-selector">
+      <text class="week-text">{{selectedWeek}}</text>
+    </view>
+
+    <!-- 趋势图表 -->
+    <view class="chart-container">
+      <canvas 
+        type="2d" 
+        id="chartCanvas" 
+        class="chart-canvas"
+      ></canvas>
+    </view>
+
+    <!-- 周营养汇总 -->
+    <view class="weekly-summary">
+      <view class="summary-title">本周营养汇总</view>
+      <view class="summary-grid">
+        <view class="summary-item">
+          <text class="summary-label">总卡路里</text>
+          <text class="summary-value">{{weeklyNutrition.calories}} kcal</text>
+          <text class="summary-avg">日均: {{weeklyNutrition.avgDailyCalories}} kcal</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">总蛋白质</text>
+          <text class="summary-value">{{weeklyNutrition.protein}} g</text>
+          <text class="summary-avg">日均: {{weeklyNutrition.avgDailyProtein}} g</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">总脂肪</text>
+          <text class="summary-value">{{weeklyNutrition.fat}} g</text>
+          <text class="summary-avg">日均: {{weeklyNutrition.avgDailyFat}} g</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">总碳水</text>
+          <text class="summary-value">{{weeklyNutrition.carbs}} g</text>
+          <text class="summary-avg">日均: {{weeklyNutrition.avgDailyCarbs}} g</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置营养目标按钮 -->
+  <view class="goal-button" bindtap="showGoalModal">
+    <text>⚙️</text>
+    <text>设置营养目标</text>
+  </view>
+
+  <!-- 目标设置弹窗 -->
+  <view wx:if="{{showGoalModal}}" class="modal-overlay" bindtap="closeGoalModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">设置营养目标</text>
+        <text class="modal-close" bindtap="closeGoalModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="goal-input-item">
+          <text class="goal-label">卡路里 (kcal)</text>
+          <input 
+            type="digit" 
+            value="{{nutritionGoal.calories}}" 
+            bindinput="updateGoal"
+            data-field="calories"
+            class="goal-input"
+          />
+        </view>
+        <view class="goal-input-item">
+          <text class="goal-label">蛋白质 (g)</text>
+          <input 
+            type="digit" 
+            value="{{nutritionGoal.protein}}" 
+            bindinput="updateGoal"
+            data-field="protein"
+            class="goal-input"
+          />
+        </view>
+        <view class="goal-input-item">
+          <text class="goal-label">脂肪 (g)</text>
+          <input 
+            type="digit" 
+            value="{{nutritionGoal.fat}}" 
+            bindinput="updateGoal"
+            data-field="fat"
+            class="goal-input"
+          />
+        </view>
+        <view class="goal-input-item">
+          <text class="goal-label">碳水化合物 (g)</text>
+          <input 
+            type="digit" 
+            value="{{nutritionGoal.carbs}}" 
+            bindinput="updateGoal"
+            data-field="carbs"
+            class="goal-input"
+          />
+        </view>
+        <view class="goal-input-item">
+          <text class="goal-label">纤维素 (g)</text>
+          <input 
+            type="digit" 
+            value="{{nutritionGoal.fiber}}" 
+            bindinput="updateGoal"
+            data-field="fiber"
+            class="goal-input"
+          />
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn cancel" bindtap="closeGoalModal">取消</view>
+        <view class="modal-btn confirm" bindtap="saveNutritionGoal">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

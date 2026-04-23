@@ -1,0 +1,37 @@
+<!--pages/profile/records-list/records-list.wxml-->
+<view class="records-list-container">
+  <view class="list-header">
+    <text class="header-title">历史记录</text>
+    <text class="header-count" wx:if="{{records.length > 0}}">共{{records.length}}条</text>
+  </view>
+  
+  <view class="records-content">
+    <view wx:if="{{records.length === 0}}" class="empty-state">
+      <view class="empty-icon-wrapper">
+        <text class="icon icon-empty empty-icon"></text>
+      </view>
+      <text class="empty-text">暂无记录</text>
+      <text class="empty-hint">快去拍照记录吧~</text>
+    </view>
+    
+    <view wx:else class="records-items">
+      <view 
+        wx:for="{{records}}" 
+        wx:key="recordId" 
+        class="record-item"
+        data-id="{{item.recordId}}"
+        bindtap="viewRecordDetail"
+      >
+        <image class="record-image" src="{{item.imageUrl}}" mode="aspectFill" lazy-load="{{true}}" />
+        <view class="record-info">
+          <text class="record-name">{{item.foodName}}</text>
+          <view class="record-meta">
+            <text class="record-time">{{item.formattedTime || item.recordTime}}</text>
+            <text class="record-calories">{{item.calories}}kcal</text>
+          </view>
+        </view>
+        <text class="icon icon-arrow-right record-arrow"></text>
+      </view>
+    </view>
+  </view>
+</view>

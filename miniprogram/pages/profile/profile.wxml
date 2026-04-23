@@ -1,0 +1,77 @@
+<!--pages/profile/profile.wxml-->
+<custom-navbar title="个人中心" showBack="{{false}}" backgroundColor="#22B14C" titleColor="#ffffff" />
+<view class="profile-container">
+  <!-- 顶部用户信息区域 - 参照微信设计 -->
+  <view class="profile-header">
+    <!-- 背景图 -->
+    <view class="profile-bg-image">
+      <image 
+        class="bg-image" 
+        src="/images/profile-bg.jpg" 
+        mode="aspectFill"
+      />
+      <view class="bg-overlay"></view>
+    </view>
+    <view class="user-profile-block" bindtap="editProfile">
+      <!-- 头像和昵称居中显示 -->
+      <view class="user-center-section">
+        <view class="avatar-section" catchtap="changeAvatar">
+          <image 
+            class="avatar" 
+            src="{{(userInfo && userInfo.avatarUrl && !avatarLoadError) ? userInfo.avatarUrl : defaultAvatarUrl}}" 
+            mode="aspectFill"
+            lazy-load="{{false}}"
+            binderror="onAvatarError"
+          />
+          <!-- 仅当图片加载失败时显示占位符 -->
+          <view wx:if="{{avatarLoadError}}" class="avatar-placeholder">
+            <text class="avatar-placeholder-text">{{userInfo && userInfo.nickname ? userInfo.nickname.charAt(0) : '用'}}</text>
+          </view>
+        </view>
+        <view class="nickname-wrapper">
+          <text class="nickname">{{userInfo && userInfo.nickname ? userInfo.nickname : '用户'}}</text>
+        </view>
+      </view>
+      <!-- 右侧功能图标 -->
+      <view class="header-actions">
+        <view class="qr-code-icon" catchtap="showQRCode">
+          <text class="icon icon-qrcode"></text>
+        </view>
+        <text class="icon icon-arrow-right"></text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 功能列表 - 参照微信设计 -->
+  <view class="menu-list">
+    <!-- 个人信息档案 -->
+    <view class="menu-item" bindtap="editProfile">
+      <view class="menu-icon menu-icon-profile">
+        <image class="icon-profile-image icon-green" src="/images/图二.png" mode="aspectFit"></image>
+      </view>
+      <text class="menu-text">个人信息档案</text>
+      <text class="menu-arrow icon icon-arrow-right"></text>
+      <view class="menu-divider"></view>
+    </view>
+    
+    <!-- 历史记录 -->
+    <view class="menu-item" bindtap="viewAllRecords">
+      <view class="menu-icon menu-icon-history">
+        <image class="icon-history-image icon-blue" src="/images/图一.png" mode="aspectFit"></image>
+      </view>
+      <text class="menu-text">历史记录</text>
+      <text class="menu-badge" wx:if="{{records.length > 0}}">{{records.length}}</text>
+      <text class="menu-arrow icon icon-arrow-right"></text>
+      <view class="menu-divider"></view>
+    </view>
+    
+    <!-- 本周健康周报 -->
+    <view class="menu-item" bindtap="viewWeeklyReport">
+      <view class="menu-icon menu-icon-weekly">
+        <image class="icon-weekly-image icon-orange" src="/images/图三.png" mode="aspectFit"></image>
+      </view>
+      <text class="menu-text">本周健康周报</text>
+      <text class="menu-arrow icon icon-arrow-right"></text>
+    </view>
+  </view>
+</view>

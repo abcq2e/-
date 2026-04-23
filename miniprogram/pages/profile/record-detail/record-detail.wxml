@@ -1,0 +1,84 @@
+<!--pages/profile/record-detail/record-detail.wxml-->
+<view class="detail-container">
+  <view wx:if="{{loading}}" class="loading-container">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{record}}" class="content-container">
+    <!-- 有图片时显示：优先生成的照片，失败时用 foodName 绑定的食物图 -->
+    <view wx:if="{{displayImageUrl}}" class="image-section">
+      <image 
+        class="food-image" 
+        src="{{displayImageUrl}}" 
+        mode="aspectFill"
+        binderror="onImageError"
+      />
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="info-section card">
+      <view class="section-title">基本信息</view>
+      <view class="info-row">
+        <text class="info-label">食物名称</text>
+        <text class="info-value">{{record.foodName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">餐食类型</text>
+        <text class="info-value">{{record.mealType}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">记录时间</text>
+        <text class="info-value">{{record.formattedTime || record.recordTime}}</text>
+      </view>
+    </view>
+
+    <!-- 成分信息 -->
+    <view class="ingredients-section card" wx:if="{{ingredientsText}}">
+      <view class="section-title">主要成分</view>
+      <text class="ingredients-text">{{ingredientsText}}</text>
+    </view>
+
+    <!-- 营养成分 -->
+    <view class="nutrition-section card">
+      <view class="section-title">营养成分</view>
+      <view class="nutrition-grid">
+        <view class="nutrition-item">
+          <text class="nutrition-label">卡路里</text>
+          <text class="nutrition-value">{{record.calories}} kcal</text>
+        </view>
+        <view class="nutrition-item">
+          <text class="nutrition-label">蛋白质</text>
+          <text class="nutrition-value">{{record.protein}} g</text>
+        </view>
+        <view class="nutrition-item">
+          <text class="nutrition-label">脂肪</text>
+          <text class="nutrition-value">{{record.fat}} g</text>
+        </view>
+        <view class="nutrition-item">
+          <text class="nutrition-label">碳水化合物</text>
+          <text class="nutrition-value">{{record.carbs}} g</text>
+        </view>
+        <view class="nutrition-item" wx:if="{{record.fiber}}">
+          <text class="nutrition-label">纤维素</text>
+          <text class="nutrition-value">{{record.fiber}} g</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 健康建议：一行一条，· 开头，无绿框 -->
+    <view class="advice-section card" wx:if="{{adviceLines.length > 0}}">
+      <view class="section-title">健康建议</view>
+      <view class="advice-list">
+        <view class="advice-line" wx:for="{{adviceLines}}" wx:key="index">
+          <text class="advice-bullet">·</text>
+          <text class="advice-line-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 删除按钮 -->
+  <view class="delete-container" wx:if="{{record}}">
+    <button class="delete-btn" bindtap="onDelete">删除记录</button>
+  </view>
+</view>

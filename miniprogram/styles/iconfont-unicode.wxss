@@ -1,0 +1,56 @@
+/* 
+ * iconfont 图标库 - Unicode方案
+ * 使用Unicode字符作为图标，无需字体文件
+ * 这些是常用的Unicode符号，可以直接使用
+ */
+
+/* 图标基础样式 */
+.icon {
+  display: inline-block;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  text-align: center;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 用户相关图标 */
+.icon-user { font-size: 28rpx; }
+.icon-user::before { content: "👤"; }
+
+.icon-setting { font-size: 28rpx; }
+.icon-setting::before { content: "⚙"; }
+
+.icon-qrcode { font-size: 28rpx; }
+.icon-qrcode::before { content: "◷"; }
+
+/* 数据相关图标（icon-history / profile / weekly-report 已改用 iconpark SVG，此处不定义） */
+.icon-chart { font-size: 28rpx; }
+.icon-chart::before { content: "◈"; }
+
+/* 其他图标 */
+.icon-star { font-size: 24rpx; }
+.icon-star::before { content: "★"; }
+
+.icon-reason { font-size: 28rpx; }
+.icon-reason::before { content: "◆"; }
+
+.icon-target { font-size: 24rpx; }
+.icon-target::before { content: "◉"; }
+
+.icon-time { font-size: 24rpx; }
+.icon-time::before { content: "◐"; }
+
+.icon-camera { font-size: 40rpx; }
+.icon-camera::before { content: "◉"; }
+
+.icon-empty { font-size: 80rpx; }
+.icon-empty::before { content: "◯"; }
+
+.icon-arrow-right { font-size: 36rpx; }
+.icon-arrow-right::before { content: "›"; }
+
+.icon-nutrition { font-size: 28rpx; }
+.icon-nutrition::before { content: "◈"; }

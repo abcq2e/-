@@ -1,0 +1,12 @@
+<!--components/custom-navbar/custom-navbar.wxml-->
+<view class="custom-navbar" style="{{backgroundColor ? 'background-color: ' + backgroundColor : ''}}">
+  <view class="navbar-content" style="padding-top: {{statusBarHeight}}px;">
+    <view class="navbar-inner">
+      <view class="navbar-left" wx:if="{{showBack}}" bindtap="goBack">
+        <text class="icon icon-arrow-left" style="{{titleColor ? 'color: ' + titleColor : ''}}">‹</text>
+      </view>
+      <view class="navbar-title" style="{{titleColor ? 'color: ' + titleColor : ''}}">{{title}}</view>
+      <view class="navbar-right"></view>
+    </view>
+  </view>
+</view>

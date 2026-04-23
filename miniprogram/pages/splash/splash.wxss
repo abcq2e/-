@@ -1,0 +1,150 @@
+/* pages/splash/splash.wxss - 启动页：低饱和薄荷绿 + 米白，1.2s 呼吸感 */
+/* 配色 */
+/* 米白 */
+/* 薄荷绿 */
+/* 薄荷绿浅 */
+
+.splash-wrap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100vh;
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
+  background: #FFF8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.4s ease-out;
+}
+.splash-wrap.splash-exit {
+  opacity: 0;
+}
+
+.splash-bg {
+  position: absolute;
+  inset: 0;
+  background: #FFF8F0;
+}
+
+/* ========== 扩散波纹（1.2s 柔和出现，放大） ========== */
+.ripple-wrap {
+  position: absolute;
+  width: 520rpx;
+  height: 520rpx;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200rpx;
+  height: 200rpx;
+  margin-left: -100rpx;
+  margin-top: -100rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(122, 184, 168, 0.45);
+  box-sizing: border-box;
+  animation: ripple-diffuse 0.8s ease-out forwards;
+  opacity: 0;
+}
+.ripple-1 { animation-delay: 0s; }
+.ripple-2 { animation-delay: 0.1s; }
+.ripple-3 { animation-delay: 0.2s; }
+
+@keyframes ripple-diffuse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+    border-color: rgba(122, 184, 168, 0.5);
+  }
+  70% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+    border-color: rgba(122, 184, 168, 0.05);
+  }
+}
+
+/* ========== 中心 logo ========== */
+.logo-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: logo-breathe 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes logo-breathe {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.logo-circle {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #A8D5BA 0%, #8FBC9A 100%);
+  box-shadow: 0 12rpx 36rpx rgba(122, 184, 168, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  font-size: 72rpx;
+  font-weight: 600;
+  color: #FFFBF5;
+  letter-spacing: 6rpx;
+  font-family: "STKaiti", "KaiTi", "STSong", serif;
+}
+
+/* 两列竖排国风文案 */
+.slogan-columns {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: 56rpx;
+  gap: 32rpx;
+}
+
+.slogan-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: "STKaiti", "KaiTi", "STSong", "SimSun", serif;
+}
+
+.slogan-col-2 {
+  margin-top: 100rpx;
+}
+
+.slogan-char {
+  font-size: 80rpx;
+  font-weight: 500;
+  color: rgba(60, 75, 68, 0.9);
+  line-height: 1.35;
+  letter-spacing: 6rpx;
+  font-family: "STKaiti", "KaiTi", "STSong", "SimSun", "Kaiti SC", serif;
+}

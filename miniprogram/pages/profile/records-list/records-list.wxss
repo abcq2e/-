@@ -1,0 +1,121 @@
+/* pages/profile/records-list/records-list.wxss */
+.records-list-container {
+  min-height: 100vh;
+  background-color: var(--bg-tertiary);
+}
+
+.list-header {
+  background-color: var(--bg-secondary);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.header-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.header-count {
+  font-size: 26rpx;
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx var(--spacing-xl);
+}
+
+.empty-icon-wrapper {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.empty-icon.icon {
+  font-size: 80rpx;
+  font-weight: 300;
+  color: var(--text-tertiary);
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: var(--text-tertiary);
+}
+
+.records-items {
+  background-color: var(--bg-secondary);
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.record-item:active {
+  background-color: var(--bg-tertiary);
+}
+
+.record-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: var(--radius-md);
+  margin-right: var(--spacing-lg);
+  flex-shrink: 0;
+}
+
+.record-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.record-meta {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+.record-calories {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+.record-arrow.icon {
+  font-size: 40rpx;
+  color: var(--text-tertiary);
+  margin-left: var(--spacing-sm);
+  flex-shrink: 0;
+}

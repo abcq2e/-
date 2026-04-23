@@ -1,0 +1,33 @@
+<!--pages/splash/splash.wxml - 启动页：品牌 logo + 扩散波纹 + 心电/叶脉动效 -->
+<view class="splash-wrap {{ exit ? 'splash-exit' : '' }}">
+  <view class="splash-bg"></view>
+
+  <!-- 扩散波纹（柔和同心圆，1.2s 出现） -->
+  <view class="ripple-wrap">
+    <view class="ripple ripple-1"></view>
+    <view class="ripple ripple-2"></view>
+    <view class="ripple ripple-3"></view>
+  </view>
+
+  <!-- 中心品牌 logo -->
+  <view class="logo-wrap">
+    <view class="logo-circle">
+      <text class="logo-text">建泰</text>
+    </view>
+    <!-- 两列竖排国风文案，第二列与第一列错开 -->
+    <view class="slogan-columns">
+      <view class="slogan-col slogan-col-1">
+        <text class="slogan-char">建</text>
+        <text class="slogan-char">泰</text>
+        <text class="slogan-char">健</text>
+        <text class="slogan-char">康</text>
+      </view>
+      <view class="slogan-col slogan-col-2">
+        <text class="slogan-char">筑</text>
+        <text class="slogan-char">牢</text>
+        <text class="slogan-char">安</text>
+        <text class="slogan-char">康</text>
+      </view>
+    </view>
+  </view>
+</view>

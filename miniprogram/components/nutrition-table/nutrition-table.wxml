@@ -1,0 +1,28 @@
+<!--components/nutrition-table/nutrition-table.wxml-->
+<view class="nutrition-table">
+  <view class="table-header">
+    <text class="header-title">营养成分</text>
+  </view>
+  <view class="table-body">
+    <view class="table-row">
+      <text class="label">卡路里</text>
+      <text class="value">{{nutrition.calories}} kcal</text>
+    </view>
+    <view class="table-row">
+      <text class="label">蛋白质</text>
+      <text class="value">{{nutrition.protein}} g</text>
+    </view>
+    <view class="table-row">
+      <text class="label">脂肪</text>
+      <text class="value">{{nutrition.fat}} g</text>
+    </view>
+    <view class="table-row">
+      <text class="label">碳水化合物</text>
+      <text class="value">{{nutrition.carbs}} g</text>
+    </view>
+    <view class="table-row" wx:if="{{nutrition.fiber}}">
+      <text class="label">纤维素</text>
+      <text class="value">{{nutrition.fiber}} g</text>
+    </view>
+  </view>
+</view>

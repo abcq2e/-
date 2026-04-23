@@ -1,0 +1,57 @@
+/* components/custom-navbar/custom-navbar.wxss */
+.custom-navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  background-color: #B2EBF2;
+}
+
+.navbar-content {
+  width: 100%;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.navbar-left {
+  width: 80rpx;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  font-family: "PingFang SC", "Heiti SC", "Microsoft YaHei", "SimHei", sans-serif;
+  color: #2C3E50;
+  line-height: 44px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.navbar-right {
+  width: 80rpx;
+}
+
+.icon-arrow-left {
+  font-size: 40rpx;
+  color: #2C3E50;
+  font-weight: 300;
+}

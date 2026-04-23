@@ -1,0 +1,37 @@
+/* iconfont 图标库样式 */
+@font-face {
+  font-family: 'iconfont';
+  src: url('//at.alicdn.com/t/c/font_4471234_abc123.woff2?t=1234567890') format('woff2'),
+       url('//at.alicdn.com/t/c/font_4471234_abc123.woff?t=1234567890') format('woff'),
+       url('//at.alicdn.com/t/c/font_4471234_abc123.ttf?t=1234567890') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 28rpx;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* 使用Unicode编码的图标（临时方案，后续可替换为iconfont在线链接） */
+.icon-user::before { content: "\e600"; }
+.icon-history::before { content: "\e601"; }
+.icon-chart::before { content: "\e602"; }
+.icon-qrcode::before { content: "\e603"; }
+.icon-setting::before { content: "\e604"; }
+.icon-camera::before { content: "\e605"; }
+.icon-star::before { content: "\e606"; }
+.icon-nutrition::before { content: "\e607"; }
+.icon-calorie::before { content: "\e608"; }
+.icon-protein::before { content: "\e609"; }
+.icon-fat::before { content: "\e60a"; }
+.icon-carbs::before { content: "\e60b"; }
+.icon-fiber::before { content: "\e60c"; }
+.icon-reason::before { content: "\e60d"; }
+.icon-target::before { content: "\e60e"; }
+.icon-time::before { content: "\e60f"; }
+.icon-empty::before { content: "\e610"; }
+.icon-arrow-right::before { content: "\e611"; }

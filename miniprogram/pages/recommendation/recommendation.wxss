@@ -1,0 +1,694 @@
+/* pages/recommendation/recommendation.wxss */
+/* 与 app.json 窗口、启动层统一米色，首帧即米色，消除白→米闪屏 */
+page {
+  background-color: #FFF8F0 !important;
+}
+
+/* ========== 自定义启动层：无 wx:if 首帧即渲染，强制米色优先显示，避免 1 秒白屏 ========== */
+.custom-splash-outer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top, 0px);
+  background-color: #FFF8F0 !important;
+  transform: translateZ(0) !important;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.custom-splash-outer.splash-removed {
+  display: none;
+}
+.custom-splash-inner.splash-wrap {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(0) scale(1);
+  transition: opacity 350ms ease-in-out, transform 350ms ease-in-out;
+}
+.custom-splash-inner.splash-wrap.splash-exit {
+  opacity: 0;
+  transform: translateZ(0) scale(0.98) translateY(10rpx);
+}
+.custom-splash-inner .splash-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #FFF8F0 !important;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform: translateZ(0);
+}
+.custom-splash-inner .ripple-wrap {
+  position: absolute;
+  width: 520rpx;
+  height: 520rpx;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.custom-splash-inner .ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200rpx;
+  height: 200rpx;
+  margin-left: -100rpx;
+  margin-top: -100rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(122, 184, 168, 0.45);
+  box-sizing: border-box;
+  animation: splash-ripple-diffuse 0.9s ease-in-out forwards;
+  opacity: 0;
+}
+.custom-splash-inner .ripple-1 { animation-delay: 0s; }
+.custom-splash-inner .ripple-2 { animation-delay: 0.1s; }
+.custom-splash-inner .ripple-3 { animation-delay: 0.2s; }
+@keyframes splash-ripple-diffuse {
+  0% { transform: scale(0.6); opacity: 0.6; border-color: rgba(122, 184, 168, 0.5); }
+  70% { opacity: 0.25; }
+  100% { transform: scale(2.2); opacity: 0; border-color: rgba(122, 184, 168, 0.05); }
+}
+/* Logo 1.6s，无额外静止；与 keyframes 0% 一致避免闪屏 */
+.custom-splash-inner .logo-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateZ(0) scale(0.88);
+  animation: splash-logo-breathe 1600ms ease-in-out forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+@keyframes splash-logo-breathe {
+  0% { opacity: 0; transform: translateZ(0) scale(0.88); }
+  50% { opacity: 1; transform: translateZ(0) scale(1.05); }
+  100% { opacity: 1; transform: translateZ(0) scale(1); }
+}
+.custom-splash-inner .logo-circle {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #A8D5BA 0%, #8FBC9A 100%);
+  box-shadow: 0 12rpx 36rpx rgba(122, 184, 168, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.custom-splash-inner .logo-text {
+  font-size: 72rpx;
+  font-weight: 600;
+  color: #FFFBF5;
+  letter-spacing: 6rpx;
+  font-family: "STKaiti", "KaiTi", "STSong", serif;
+}
+/* 两列竖排：每列内从上往下写（建/泰/健/康、筑/牢/安/康） */
+.custom-splash-inner .slogan-columns {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: 56rpx;
+  gap: 32rpx;
+}
+.custom-splash-inner .slogan-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 0;
+  font-family: "STKaiti", "KaiTi", "STSong", "SimSun", serif;
+}
+.custom-splash-inner .slogan-col-2 {
+  margin-top: 100rpx;
+}
+.custom-splash-inner .slogan-char {
+  font-size: 80rpx;
+  font-weight: 500;
+  color: rgba(60, 75, 68, 0.9);
+  line-height: 1.35;
+  letter-spacing: 6rpx;
+  font-family: "STKaiti", "KaiTi", "STSong", "SimSun", "Kaiti SC", serif;
+}
+
+/* 首页最外层：与全局/启动层同色，避免启动层淡出后颜色跳变 */
+.recommendation-container {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #FFF8F0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+/* 启动结束后有自定义导航栏，预留顶部高度避免内容被遮挡 */
+.recommendation-container.with-navbar {
+  padding-top: calc(44px + constant(safe-area-inset-top));
+  padding-top: calc(44px + env(safe-area-inset-top, 0px));
+}
+
+/* 骨架屏：与页面主色一致，减少白屏感，动画与内容衔接更自然 */
+.skeleton-screen {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #FFF8F0;
+  padding: 40rpx 32rpx;
+  box-sizing: border-box;
+}
+.skeleton-card {
+  width: 90%;
+  max-width: 680rpx;
+  margin: 0 auto;
+  background: #FFFBF5;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+.skeleton-block {
+  background: linear-gradient(90deg, #F5F0E8 25%, #EBE6DE 37%, #F5F0E8 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: 8rpx;
+}
+.skeleton-image {
+  width: 100%;
+  height: 0;
+  padding-bottom: 60%;
+  margin-bottom: 24rpx;
+}
+.skeleton-title {
+  height: 36rpx;
+  width: 60%;
+  margin-bottom: 24rpx;
+}
+.skeleton-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+.skeleton-line {
+  height: 28rpx;
+  flex: 1;
+  min-width: 80rpx;
+}
+.skeleton-line.short {
+  flex: 0 0 30%;
+}
+@keyframes skeleton-loading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* 首页与启动层联动：启动页退远(scale0.98+下移)，首页推进(0.98→1)，350ms 利落 */
+.swiper-container.content-fade-in {
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 350ms ease-in-out, transform 350ms ease-in-out;
+}
+.swiper-container.content-fade-in.content-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.empty-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  font-weight: 400;
+  color: #999999;
+  line-height: 1.6;
+}
+
+.swiper-container {
+  min-height: 100vh;
+  overflow-y: visible;
+  width: 100%;
+  display: block;
+  position: relative;
+}
+
+.meal-swiper {
+  height: 100vh !important;
+  width: 100%;
+  display: block;
+}
+
+.swiper-item {
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding-top: 0;
+}
+
+.meal-card {
+  width: 90%;
+  max-width: 680rpx;
+  background-color: #FFFFFF;
+  border-radius: 0;
+  overflow: visible;
+  /* 柔和阴影，增强立体感和与背景的分离 */
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08), 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  margin: 0 auto 40rpx;
+  padding-bottom: 60rpx;
+  /* 确保内容不会被截断 */
+  min-height: fit-content;
+  display: block;
+  box-sizing: border-box;
+}
+
+/* 图片包装器 */
+.image-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 168rpx 32rpx 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.image-container {
+  width: 98.7%;
+  height: 0;
+  padding-bottom: 98.7%;
+  overflow: hidden;
+  background-color: #FFFBF0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  /* 优化图片容器渲染 */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.image-container:active {
+  transform: scale(0.98);
+}
+
+.meal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1; /* 确保图片在占位符之上 */
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  /* 优化图片清晰度 */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  /* 防止图片被压缩 */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* 使用GPU加速 */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.meal-image.image-hidden {
+  opacity: 0;
+  z-index: 0; /* 隐藏时降低层级 */
+}
+
+.image-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  color: white;
+  padding: 40rpx;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.placeholder-icon-wrapper {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+  backdrop-filter: blur(10rpx);
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.placeholder-icon {
+  font-size: 80rpx;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1;
+}
+
+.placeholder-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2);
+  text-align: center;
+  line-height: 1.5;
+  letter-spacing: 0.5rpx;
+}
+
+.placeholder-hint {
+  font-size: 24rpx;
+  font-weight: 400;
+  opacity: 0.9;
+  text-shadow: 0 1rpx 4rpx rgba(0,0,0,0.2);
+  line-height: 1.5;
+  margin-bottom: 10rpx;
+}
+
+.placeholder-tap-hint {
+  font-size: 22rpx;
+  font-weight: 500;
+  opacity: 0.8;
+  text-shadow: 0 1rpx 4rpx rgba(0,0,0,0.2);
+  line-height: 1.5;
+  margin-top: 10rpx;
+  padding: 8rpx 20rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.info-container {
+  padding: 26rpx 32rpx 32rpx;
+  padding-bottom: 120rpx;
+  /* 确保所有内容都能显示 */
+  overflow: visible;
+  min-height: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 餐食名称 - 写在图片正下面 */
+.meal-name-section {
+  margin-top: 48rpx;
+  margin-bottom: 22rpx;
+  text-align: center;
+  width: 100%;
+}
+
+.meal-name {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #2C3E50;
+  line-height: 1.4;
+  letter-spacing: -0.5rpx;
+  display: block;
+}
+
+/* 通用板块卡片样式 - 直角，柔和阴影，增强立体感 */
+.section-card {
+  background-color: #FFFFFF;
+  border-radius: 0;
+  padding: 40rpx 32rpx;
+  margin-bottom: 36rpx;
+  /* 柔和阴影，增强立体感和与背景的分离 */
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08), 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  /* 添加过渡效果 */
+  transition: all 0.3s ease;
+  /* 确保内容不被截断 */
+  overflow: visible;
+  min-height: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 板块标题 - 无冒号，半加粗增强层次感 */
+.section-title-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2C3E50;
+  line-height: 1.5;
+  display: block;
+  margin-bottom: 24rpx;
+  letter-spacing: -0.3rpx;
+}
+
+/* 板块1: 主要成分 */
+.ingredients-section {
+  /* 继承 .section-card 样式 */
+}
+
+.ingredients-list {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 28rpx;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.8;
+}
+
+.ingredient-item {
+  display: inline;
+}
+
+/* 板块2: 营养成分 - 网格布局 */
+.nutrition-section {
+  /* 继承 .section-card 样式 */
+}
+
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.nutrition-item {
+  background-color: #F8F9FA;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg) var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 140rpx;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.04);
+}
+
+.nutrition-name {
+  font-size: 28rpx;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+}
+
+.nutrition-number {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #4CAF50;
+  line-height: 1.3;
+  text-align: center;
+  letter-spacing: 0.3rpx;
+}
+
+/* 板块3: 推荐原因 - 强制显示 */
+.reason-section {
+  /* 继承 .section-card 样式 */
+  /* 确保内容不被截断 */
+  overflow: visible !important;
+  min-height: 120rpx !important;
+  /* 确保板块始终显示 */
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 10 !important;
+  margin-bottom: 36rpx !important;
+}
+
+/* 行动按钮 */
+.action-buttons {
+  display: flex;
+  margin-top: 48rpx;
+  margin-bottom: var(--spacing-lg);
+  padding: 0;
+  /* 确保按钮区域有足够空间 */
+  min-height: 88rpx;
+}
+
+.action-btn {
+  padding: 24rpx 0;
+  border-radius: var(--radius-md);
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+  /* 确保按钮文字完整显示 */
+  line-height: 1.5;
+  min-height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn-full {
+  width: 100%;
+}
+
+.action-btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: white;
+  box-shadow: 0 4rpx 12rpx rgba(46, 204, 113, 0.3);
+}
+
+.action-btn-primary:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 6rpx rgba(46, 204, 113, 0.2);
+}
+
+.reason-content {
+  width: 100%;
+  overflow: visible;
+  min-height: 60rpx;
+}
+
+.reason-text {
+  font-size: 28rpx;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.8;
+  display: block;
+  letter-spacing: 0.2rpx;
+  /* 确保文字完整显示，不被截断 */
+  word-wrap: break-word;
+  word-break: break-all;
+  overflow: visible;
+  white-space: normal;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 反馈按钮区域 */
+.feedback-section {
+  padding: 0 32rpx 32rpx;
+  margin-top: 24rpx;
+}
+
+.feedback-buttons {
+  display: flex;
+  gap: 24rpx;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.feedback-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 16rpx;
+  background-color: #F8F9FA;
+  border-radius: 12rpx;
+  border: 2rpx solid #E0E0E0;
+  transition: all 0.3s ease;
+  min-height: 120rpx;
+}
+
+.feedback-btn:active {
+  transform: scale(0.95);
+}
+
+.feedback-btn.active {
+  background-color: #E8F5E9;
+  border-color: #4CAF50;
+}
+
+.like-btn.active {
+  background-color: #FFEBEE;
+  border-color: #F44336;
+}
+
+.feedback-icon {
+  font-size: 48rpx;
+  line-height: 1;
+  margin-bottom: 8rpx;
+}
+
+/* 喜欢图标图片样式 */
+.like-icon {
+  width: 48rpx;
+  height: 48rpx;
+  min-width: 48rpx;
+  min-height: 48rpx;
+  display: block;
+}
+
+/* 不喜欢图标图片样式 */
+.dislike-icon {
+  width: 48rpx;
+  height: 48rpx;
+  min-width: 48rpx;
+  min-height: 48rpx;
+  display: block;
+}
+
+.feedback-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #666666;
+  line-height: 1.4;
+}
+
+.feedback-btn.active .feedback-text {
+  color: #4CAF50;
+  font-weight: 600;
+}
+
+.like-btn.active .feedback-text {
+  color: #F44336;
+}
+
+.match-score {
+  text-align: center;
+  margin-top: 16rpx;
+}
+
+.match-score-text {
+  font-size: 24rpx;
+  color: #999999;
+  font-weight: 400;
+}

@@ -1,0 +1,405 @@
+/* pages/profile/profile.wxss */
+.profile-container {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding-bottom: 40rpx;
+  padding-top: calc(88px + constant(safe-area-inset-top));
+  padding-top: calc(88px + env(safe-area-inset-top, 0px));
+  box-sizing: border-box;
+}
+
+/* 统一字体格式 */
+.menu-text {
+  font-size: 32rpx;
+  font-weight: 400;
+}
+
+/* 顶部用户信息区域 - 参照微信设计 */
+.profile-header {
+  padding: 100rpx var(--spacing-xl) 60rpx;
+  position: relative;
+  min-height: 450rpx;
+  overflow: hidden;
+}
+
+/* 背景图容器 */
+.profile-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* 背景图 - 参考图片效果，实现平滑连续的渐变过渡 */
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  filter: none;
+  transform: none;
+  opacity: 1;
+  /* 使用mask实现平滑连续渐变：从头像中部开始逐渐淡出，到底部完全消失，参考图片的平滑过渡效果 */
+  -webkit-mask-image: linear-gradient(to bottom, 
+    rgba(0, 0, 0, 1) 0%, 
+    rgba(0, 0, 0, 1) 50%, 
+    rgba(0, 0, 0, 0.88) 62%, 
+    rgba(0, 0, 0, 0.72) 74%, 
+    rgba(0, 0, 0, 0.5) 84%, 
+    rgba(0, 0, 0, 0.25) 92%, 
+    rgba(0, 0, 0, 0.08) 97%, 
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(to bottom, 
+    rgba(0, 0, 0, 1) 0%, 
+    rgba(0, 0, 0, 1) 50%, 
+    rgba(0, 0, 0, 0.88) 62%, 
+    rgba(0, 0, 0, 0.72) 74%, 
+    rgba(0, 0, 0, 0.5) 84%, 
+    rgba(0, 0, 0, 0.25) 92%, 
+    rgba(0, 0, 0, 0.08) 97%, 
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* 背景遮罩层，极轻微遮罩保持可读性 */
+.bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.05) 0%, rgba(39, 174, 96, 0.05) 100%);
+  z-index: 1;
+}
+
+.user-profile-block {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  transition: opacity 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 350rpx;
+  z-index: 2;
+}
+
+.user-profile-block:active {
+  opacity: 0.8;
+}
+
+/* 头像和昵称居中区域 */
+.user-center-section {
+  position: absolute;
+  left: 50%;
+  top: 40rpx;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 3;
+  width: 100%;
+}
+
+.avatar-section {
+  position: relative;
+  margin-bottom: 32rpx;
+  flex-shrink: 0;
+  width: 280rpx;
+  height: 280rpx;
+}
+
+.avatar {
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.15);
+  background-color: rgba(255, 255, 255, 0.2);
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* 头像占位符 */
+.avatar-placeholder {
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.avatar-placeholder-text {
+  font-size: 120rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-align: center;
+  line-height: 1;
+}
+
+.nickname-wrapper {
+  width: 100%;
+  text-align: center;
+  margin-top: 0;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+  min-height: 60rpx;
+}
+
+.nickname {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #FFFFFF !important;
+  line-height: 1.5;
+  letter-spacing: 0.5rpx;
+  display: block;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-align: center;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* 在背景图上确保白色文字清晰可见 */
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 右侧功能图标区域 */
+.header-actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  z-index: 3;
+  position: relative;
+}
+
+.qr-code-icon {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--spacing-md);
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.qr-code-icon:active {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.qr-code-icon .icon {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: white;
+}
+
+.header-actions .icon-arrow-right.icon {
+  font-size: 40rpx;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+/* 功能列表 - 参照微信设计 */
+.menu-list {
+  background-color: #FFFFFF;
+  margin-top: 32rpx;
+  margin-left: var(--spacing-lg);
+  margin-right: var(--spacing-lg);
+  border-radius: 0;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.12), 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx var(--spacing-xl);
+  position: relative;
+  transition: background-color 0.2s;
+  min-height: 96rpx;
+  background-color: #FFFFFF;
+}
+
+.menu-item:active {
+  background-color: #F5F5F5;
+}
+
+/* 分割线 - 从功能名称开始，使用虚线 */
+.menu-divider {
+  position: absolute;
+  bottom: 0;
+  left: 85rpx; /* 图标宽度(56rpx) + 图标右边距(29rpx) = 从功能名称开始 */
+  right: 32rpx; /* var(--spacing-xl) = 32rpx */
+  height: 1rpx;
+  border-top: 1rpx dashed #E0E0E0;
+  z-index: 10;
+  display: block !important;
+  width: auto;
+  opacity: 1 !important;
+}
+
+.menu-icon {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8rpx;
+  margin-right: 29rpx;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* 图标样式 - 使用SVG背景图标（放大并优化清晰度） */
+.menu-icon .icon {
+  width: 36rpx;
+  height: 36rpx;
+  min-width: 36rpx;
+  min-height: 36rpx;
+  flex-shrink: 0;
+}
+
+.menu-icon-green {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+}
+
+.menu-icon-green .icon {
+  color: #2E7D32;
+}
+
+/* 个人信息档案图标 - 无背景 */
+.menu-icon-profile {
+  background: transparent;
+}
+
+.icon-profile-image {
+  width: 36rpx;
+  height: 36rpx;
+  min-width: 36rpx;
+  min-height: 36rpx;
+  display: block;
+}
+
+/* 绿色图标 */
+.icon-green {
+  filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);
+}
+
+/* 健康周报图标 - 无背景 */
+.menu-icon-weekly {
+  background: transparent;
+}
+
+.icon-weekly-image {
+  width: 36rpx;
+  height: 36rpx;
+  min-width: 36rpx;
+  min-height: 36rpx;
+  display: block;
+}
+
+/* 橙色图标 */
+.icon-orange {
+  filter: brightness(0) saturate(100%) invert(67%) sepia(93%) saturate(1352%) hue-rotate(346deg) brightness(102%) contrast(101%);
+}
+
+.menu-icon-orange {
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+}
+
+.menu-icon-orange .icon {
+  color: #E65100;
+}
+
+.menu-icon-blue {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+}
+
+.menu-icon-blue .icon {
+  color: #1565C0;
+}
+
+/* 历史记录图标 - 无背景 */
+.menu-icon-history {
+  background: transparent;
+}
+
+.icon-history-image {
+  width: 36rpx;
+  height: 36rpx;
+  min-width: 36rpx;
+  min-height: 36rpx;
+  display: block;
+}
+
+/* 蓝色图标 */
+.icon-blue {
+  filter: brightness(0) saturate(100%) invert(40%) sepia(99%) saturate(2476%) hue-rotate(195deg) brightness(97%) contrast(96%);
+}
+
+/* 用户画像图标 - 无背景 */
+.menu-icon-user-profile {
+  background: transparent;
+}
+
+.icon-user-profile-image {
+  width: 36rpx;
+  height: 36rpx;
+  min-width: 36rpx;
+  min-height: 36rpx;
+  display: block;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.5;
+  letter-spacing: 0.2rpx;
+}
+
+.menu-badge {
+  background-color: #FF4444;
+  color: white;
+  font-size: 20rpx;
+  font-weight: 500;
+  padding: 2rpx 8rpx;
+  border-radius: 20rpx;
+  margin-right: var(--spacing-sm);
+  min-width: 32rpx;
+  text-align: center;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.menu-arrow.icon {
+  font-size: 36rpx;
+  font-weight: 300;
+  color: var(--text-tertiary);
+  margin-left: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+/* 已删除：健康数据看板、当前目标、历史记录卡片、周报卡片等旧样式 */

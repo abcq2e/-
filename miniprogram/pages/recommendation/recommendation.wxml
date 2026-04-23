@@ -1,0 +1,170 @@
+<!--pages/recommendation/recommendation.wxml-->
+<!-- 启动结束后显示的顶部导航栏：灰白色，标题「餐食推荐」 -->
+<custom-navbar wx:if="{{splashHidden}}" title="餐食推荐" showBack="{{false}}" backgroundColor="#FFF8F0" titleColor="#333333" />
+
+<!-- 自定义启动层：无 wx:if，首帧即渲染米色，避免等 JS 导致的 1 秒白屏；用 splashHidden 隐藏 -->
+<view class="custom-splash-outer {{ splashHidden ? 'splash-removed' : '' }}">
+  <view class="custom-splash-inner splash-wrap {{ splashExit ? 'splash-exit' : '' }}">
+    <view class="splash-bg"></view>
+    <view class="ripple-wrap">
+      <view class="ripple ripple-1"></view>
+      <view class="ripple ripple-2"></view>
+      <view class="ripple ripple-3"></view>
+    </view>
+    <view class="logo-wrap">
+      <view class="logo-circle">
+        <text class="logo-text">建泰</text>
+      </view>
+      <view class="slogan-columns">
+        <view class="slogan-col slogan-col-1">
+          <text class="slogan-char">建</text>
+          <text class="slogan-char">泰</text>
+          <text class="slogan-char">健</text>
+          <text class="slogan-char">康</text>
+        </view>
+        <view class="slogan-col slogan-col-2">
+          <text class="slogan-char">筑</text>
+          <text class="slogan-char">牢</text>
+          <text class="slogan-char">安</text>
+          <text class="slogan-char">康</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="recommendation-container {{splashHidden ? 'with-navbar' : ''}}">
+  <!-- 骨架屏：与页面主色一致，减少白屏感，动画与内容衔接更自然 -->
+  <view wx:if="{{loading}}" class="skeleton-screen">
+    <view class="skeleton-card">
+      <view class="skeleton-block skeleton-image"></view>
+      <view class="skeleton-block skeleton-title"></view>
+      <view class="skeleton-row">
+        <view class="skeleton-block skeleton-line"></view>
+        <view class="skeleton-block skeleton-line short"></view>
+      </view>
+      <view class="skeleton-row">
+        <view class="skeleton-block skeleton-line"></view>
+        <view class="skeleton-block skeleton-line"></view>
+        <view class="skeleton-block skeleton-line short"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{meals && meals.length > 0}}" class="swiper-container content-fade-in {{contentReady ? 'content-visible' : ''}}">
+    <swiper 
+      class="meal-swiper" 
+      indicator-dots="{{true}}"
+      indicator-color="rgba(0,0,0,0.3)"
+      indicator-active-color="#4CAF50"
+      current="{{currentIndex}}"
+      bindchange="onSwiperChange"
+      circular="{{true}}"
+    >
+      <swiper-item wx:for="{{meals}}" wx:key="mealId" class="swiper-item">
+        <view class="meal-card">
+          <!-- 图片区域 -->
+          <view class="image-wrapper">
+            <view class="image-container">
+              <!-- 优先显示真实图片 -->
+              <image 
+                class="meal-image {{item.imageLoadError ? 'image-hidden' : ''}}" 
+                src="{{item.imageUrl}}" 
+                mode="aspectFill"
+                bindtap="onImageTap"
+                lazy-load="{{false}}"
+                bindload="onImageLoad"
+                binderror="onImageError"
+                data-meal-id="{{item.mealId}}"
+                show-menu-by-longpress="{{true}}"
+              />
+              <!-- 图片加载失败时只显示纯色占位，不显示圆钮和失败文案 -->
+              <view wx:if="{{item.imageLoadError}}" class="image-placeholder image-placeholder-simple" style="background: linear-gradient(135deg, {{item.imageColor || '#4CAF50'}} 0%, {{item.imageGradientColor || '#66BB6A'}} 100%);" bindtap="retryImageLoad" data-meal-id="{{item.mealId}}"></view>
+            </view>
+            
+            <!-- 餐食名称 - 写在图片正下面 -->
+            <view class="meal-name-section">
+              <text class="meal-name">{{item.mealName}}</text>
+            </view>
+          </view>
+
+          <!-- 信息区域 - 分板块排布，每个板块用圆角框 -->
+          <view class="info-container">
+            <!-- 板块1: 主要成分 - 圆角卡片 -->
+            <view class="section-card ingredients-section">
+              <text class="section-title-text">主要成分</text>
+              <view class="ingredients-list">
+                <text wx:for="{{item.ingredients}}" wx:key="index" wx:for-item="ingredient" class="ingredient-item">{{ingredient}}<text wx:if="{{index < item.ingredients.length - 1}}">、</text></text>
+              </view>
+            </view>
+
+            <!-- 板块2: 营养成分 - 圆角卡片，网格布局 -->
+            <view class="section-card nutrition-section">
+              <text class="section-title-text">营养成分</text>
+              <view class="nutrition-grid">
+                <view class="nutrition-item">
+                  <text class="nutrition-name">卡路里</text>
+                  <text class="nutrition-number">{{item.calories}} kcal</text>
+                </view>
+                <view class="nutrition-item">
+                  <text class="nutrition-name">蛋白质</text>
+                  <text class="nutrition-number">{{item.protein}} g</text>
+                </view>
+                <view class="nutrition-item">
+                  <text class="nutrition-name">脂肪</text>
+                  <text class="nutrition-number">{{item.fat}} g</text>
+                </view>
+                <view class="nutrition-item">
+                  <text class="nutrition-name">碳水化合物</text>
+                  <text class="nutrition-number">{{item.carbs}} g</text>
+                </view>
+                <view class="nutrition-item" wx:if="{{item.fiber > 0}}">
+                  <text class="nutrition-name">纤维素</text>
+                  <text class="nutrition-number">{{item.fiber}} g</text>
+                </view>
+              </view>
+            </view>
+
+            <!-- 板块3: 推荐原因 - 圆角卡片 -->
+            <view class="section-card reason-section">
+              <text class="section-title-text">推荐原因</text>
+              <view class="reason-content">
+                <text class="reason-text">{{item.recommendationReason || '为您精心推荐的健康餐食'}}</text>
+              </view>
+            </view>
+
+            <!-- 反馈按钮区域 -->
+            <view class="feedback-section">
+              <view class="feedback-buttons">
+                <view 
+                  class="feedback-btn like-btn {{item.isLiked ? 'active' : ''}}"
+                  bindtap="onLikeMeal"
+                  data-meal-id="{{item.mealId}}"
+                >
+                  <image class="feedback-icon like-icon" src="/images/喜欢.png" mode="aspectFit"></image>
+                  <text class="feedback-text">{{item.isLiked ? '已喜欢' : '喜欢'}}</text>
+                </view>
+                <view 
+                  class="feedback-btn dislike-btn {{item.isDisliked ? 'active' : ''}}"
+                  bindtap="onDislikeMeal"
+                  data-meal-id="{{item.mealId}}"
+                >
+                  <image class="feedback-icon dislike-icon" src="/images/不喜欢.png" mode="aspectFit"></image>
+                  <text class="feedback-text">{{item.isDisliked ? '已不喜欢' : '不喜欢'}}</text>
+                </view>
+              </view>
+              <!-- 匹配度显示（如果有） -->
+              <view wx:if="{{item.matchScore > 0}}" class="match-score">
+                <text class="match-score-text">匹配度: {{item.matchScore}}%</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view wx:else class="empty-container">
+    <text class="empty-text">暂无推荐餐食</text>
+  </view>
+</view>

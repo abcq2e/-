@@ -1,0 +1,19 @@
+✅ USDA API配置说明
+
+您的API密钥已准备好配置：
+YOUR_USDA_API_KEY
+
+请按照以下步骤操作：
+
+方法1：手动配置（推荐）
+1. 在 backend-python 目录下找到或创建 .env 文件
+2. 添加以下内容：
+
+USE_EXTERNAL_NUTRITION_DB=true
+USDA_API_KEY=YOUR_USDA_API_KEY
+
+方法2：运行配置脚本
+在 backend-python 目录下运行：
+python configure_usda_api.py
+
+配置完成后，重启后端服务即可！

@@ -1,0 +1,116 @@
+<!--pages/profile/edit/edit.wxml - 与欢迎页一致：同行标签+下拉选择 -->
+<view class="edit-container">
+  <view class="form-container">
+    <!-- 昵称：标签与输入同一行 -->
+    <view class="form-item form-row-inline">
+      <text class="form-label-inline">昵称 <text class="required">*</text></text>
+      <input
+        class="form-input-inline"
+        placeholder="请输入您的昵称"
+        placeholder-class="placeholder-faded"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+      />
+    </view>
+
+    <!-- 性别：标签与下拉同一行 -->
+    <view class="form-item form-row-inline">
+      <text class="form-label-inline">性别 <text class="required">*</text></text>
+      <view class="form-inline-value" bindtap="openPickerSheet" data-type="gender">
+        <view class="picker-display picker-inline">
+          <text class="picker-text {{gender ? '' : 'picker-placeholder'}}">{{gender || '请选择性别'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 年龄：标签与下拉同一行 -->
+    <view class="form-item form-row-inline">
+      <text class="form-label-inline">年龄 <text class="required">*</text></text>
+      <view class="form-inline-value" bindtap="openPickerSheet" data-type="age">
+        <view class="picker-display picker-inline">
+          <text class="picker-text {{age ? '' : 'picker-placeholder'}}">{{age ? age + ' 岁' : '请选择年龄'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 身高：标签与输入同一行 -->
+    <view class="form-item form-row-inline">
+      <text class="form-label-inline">身高(cm) <text class="required">*</text></text>
+      <input
+        class="form-input-inline"
+        type="digit"
+        placeholder="请输入您的身高（厘米）"
+        placeholder-class="placeholder-faded"
+        value="{{height}}"
+        bindinput="onHeightInput"
+      />
+    </view>
+
+    <!-- 体重：标签与输入同一行 -->
+    <view class="form-item form-row-inline">
+      <text class="form-label-inline">体重(kg) <text class="required">*</text></text>
+      <input
+        class="form-input-inline"
+        type="digit"
+        placeholder="请输入您的体重（公斤）"
+        placeholder-class="placeholder-faded"
+        value="{{weight}}"
+        bindinput="onWeightInput"
+      />
+    </view>
+
+    <!-- 健康目标：标签与下拉同一行 -->
+    <view class="form-item form-row-inline">
+      <text class="form-label-inline">健康目标：</text>
+      <view class="form-inline-value" bindtap="openPickerSheet" data-type="healthGoal">
+        <view class="picker-display picker-inline">
+          <text class="picker-text {{healthGoalDisplay ? '' : 'picker-placeholder'}}">{{healthGoalDisplay || '请选择健康目标'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 饮食偏好：标签与下拉同一行 -->
+    <view class="form-item form-row-inline">
+      <text class="form-label-inline">饮食偏好：</text>
+      <view class="form-inline-value" bindtap="openPickerSheet" data-type="dietary">
+        <view class="picker-display picker-inline">
+          <text class="picker-text {{dietaryDisplay ? '' : 'picker-placeholder'}}">{{dietaryDisplay || '请选择饮食偏好'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 疾病史（选填） -->
+    <view class="form-item">
+      <text class="form-label">疾病史（选填）</text>
+      <textarea
+        class="form-textarea"
+        placeholder="如有疾病史，请在此填写"
+        placeholder-class="placeholder-faded"
+        value="{{diseaseHistory}}"
+        bindinput="onDiseaseHistoryInput"
+      />
+    </view>
+  </view>
+
+  <view class="submit-container">
+    <button class="submit-btn" bindtap="onSave">保存</button>
+  </view>
+
+  <!-- 自定义选择器弹层 -->
+  <view class="picker-sheet-mask" wx:if="{{showPickerSheet}}" catchtap="closePickerSheet"></view>
+  <view class="picker-sheet" wx:if="{{showPickerSheet}}">
+    <view class="picker-sheet-header">
+      <text class="picker-sheet-cancel" bindtap="closePickerSheet">取消</text>
+      <text class="picker-sheet-confirm" bindtap="confirmPickerSheet">确定</text>
+    </view>
+    <picker-view class="picker-sheet-view" value="{{[sheetIndex]}}" bindchange="onSheetChange">
+      <picker-view-column>
+        <view wx:for="{{sheetRange}}" wx:key="*this" class="picker-sheet-item">{{item}}</view>
+      </picker-view-column>
+    </picker-view>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+<!--pages/camera/camera.wxml-->
+<view class="camera-container">
+  <camera
+    class="camera"
+    device-position="back"
+    flash="off"
+    binderror="onCameraError"
+    frame-size="medium"
+  >
+    <view class="camera-controls">
+      <view class="control-tips" wx:if="{{showTips}}">
+        <text>请将食物放在画面中央</text>
+      </view>
+    </view>
+  </camera>
+
+  <view class="bottom-actions">
+    <view class="action-btn album-btn" bindtap="chooseFromAlbum">
+      <text class="icon icon-camera action-icon"></text>
+      <text class="action-text">相册</text>
+    </view>
+    
+    <view class="action-btn capture-btn" bindtap="takePhoto">
+      <view class="capture-circle"></view>
+    </view>
+    
+    <view class="action-btn placeholder"></view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+flask==2.3.3
+flask-cors==4.0.0
+requests==2.31.0
+python-dotenv==1.0.0
+dashscope==1.14.0
+Pillow>=10.0.0  # 识别前缩图，加快上传与AI推理
+# openai==1.3.5  # 暂时不需要，使用dashscope
+# pymysql==1.1.0  # 暂时不需要，后续数据库功能再安装
+# redis==5.0.1  # 暂时不需要，后续缓存功能再安装

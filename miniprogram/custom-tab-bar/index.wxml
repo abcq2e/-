@@ -1,0 +1,21 @@
+<!--custom-tab-bar/index.wxml-->
+<view class="custom-tab-bar {{ tabBarHidden ? 'tab-bar-hidden' : '' }}">
+  <view 
+    wx:for="{{list}}" 
+    wx:for-item="item"
+    wx:for-index="idx"
+    wx:key="idx"
+    class="tab-bar-item"
+    bindtap="switchTab"
+    data-index="{{idx}}"
+  >
+    <view class="tab-bar-icon-wrapper">
+      <image 
+        class="tab-bar-icon" 
+        src="{{item.iconPath}}"
+        mode="aspectFit"
+      ></image>
+    </view>
+    <text class="tab-bar-text">{{item.text}}</text>
+  </view>
+</view>

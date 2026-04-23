@@ -1,0 +1,293 @@
+/**app.wxss**/
+/* 移除外部字体加载，使用系统默认字体以避免域名白名单问题 */
+
+/* 引入图标库 */
+@import "styles/iconfont-unicode.wxss";
+@import "styles/iconpark-icons.wxss";
+
+/* ========== 色彩系统重构 ========== */
+/* 主色（活力绿） */
+:root {
+  --primary-color: #2ECC71;
+  --primary-dark: #27AE60;
+  --primary-light: #58D68D;
+  --primary-bg: #E8F8F5;
+  
+  /* 辅助色（科技蓝） */
+  --secondary-color: #3498DB;
+  --secondary-dark: #2980B9;
+  --secondary-light: #5DADE2;
+  --secondary-bg: #EBF5FB;
+  
+  --warning-color: #F39C12;
+  --danger-color: #E74C3C;
+  --info-color: #3498DB;
+  
+  /* 中性色 */
+  --text-primary: #2C3E50;
+  --text-secondary: #34495E;
+  --text-tertiary: #7F8C8D;
+  --text-light: #95A5A6;
+  --border-color: #E8E8E8;
+  --bg-primary: #FFF8F0;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #FFFBF0;
+  
+  /* 间距系统 */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 12rpx;
+  --spacing-md: 16rpx;
+  --spacing-lg: 24rpx;
+  --spacing-xl: 32rpx;
+  
+  /* 圆角系统 */
+  --radius-sm: 8rpx;
+  --radius-md: 12rpx;
+  --radius-lg: 16rpx;
+  --radius-xl: 24rpx;
+  --radius-full: 999rpx;
+  
+  /* 阴影系统 */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 全局：与 app.json 窗口背景统一为米色 #FFF8F0，消除初始化白屏→米色闪屏 */
+page {
+  background-color: #FFF8F0 !important;
+  transform: translateZ(0);
+  /* 使用系统默认字体，避免外部字体加载问题 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 字体层级系统 */
+/* 大标题 - 用于页面主标题、重要信息 */
+.text-title-large {
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #333;
+  letter-spacing: -0.5rpx;
+}
+
+/* 标题 - 用于卡片标题、章节标题 */
+.text-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #333;
+  letter-spacing: -0.3rpx;
+}
+
+/* 副标题 - 用于次要标题 */
+.text-subtitle {
+  font-size: 32rpx;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* 正文 - 主要文本内容 */
+.text-body {
+  font-size: 28rpx;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* 正文小 - 次要文本 */
+.text-body-small {
+  font-size: 26rpx;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #666;
+}
+
+/* 辅助文本 - 提示信息、标签 */
+.text-caption {
+  font-size: 24rpx;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #999;
+}
+
+/* 强调文本 - 重要数值、高亮信息 */
+.text-emphasis {
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #4CAF50;
+}
+
+/* 白色文本（用于深色背景） */
+.text-white {
+  color: #FFFFFF;
+}
+
+.text-white-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+
+.text-white-body {
+  font-size: 28rpx;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #FFFFFF;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+}
+
+/* 通用按钮样式 */
+.btn-primary {
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 8rpx;
+  padding: 24rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  letter-spacing: 0.5rpx;
+}
+
+.btn-primary:active {
+  background-color: #45a049;
+}
+
+.btn-secondary {
+  background-color: #FF9800;
+  color: white;
+  border-radius: 8rpx;
+  padding: 24rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  letter-spacing: 0.5rpx;
+}
+
+/* 卡片样式 - 优化：轻微圆角，柔和阴影，增强立体感 */
+.card {
+  background-color: var(--bg-secondary);
+  border-radius: 24rpx;
+  padding: var(--spacing-xl);
+  margin: var(--spacing-md) var(--spacing-lg);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08), 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.card:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 1rpx 6rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 数据卡片 - 带左侧边框强调 */
+.data-card {
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  border-left: 4rpx solid var(--primary-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-md) 0;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 标签样式 - 优化 */
+.tag {
+  display: inline-block;
+  padding: 6rpx 12rpx;
+  background: var(--primary-bg);
+  color: var(--primary-dark);
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  margin: 4rpx;
+  line-height: 1.5;
+}
+
+.tag-primary {
+  background: var(--primary-bg);
+  color: var(--primary-dark);
+}
+
+.tag-success {
+  background: #E8F5E9;
+  color: #27AE60;
+}
+
+.tag-warning {
+  background: #FFF3E0;
+  color: #F39C12;
+}
+
+.tag-info {
+  background: var(--secondary-bg);
+  color: var(--secondary-dark);
+}
+
+/* 进度条样式 */
+.progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background-color: #E0E0E0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: 8rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+/* 表单样式 */
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+  line-height: 1.5;
+}
+
+.form-input {
+  width: 100%;
+  padding: 24rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  font-weight: 400;
+  line-height: 1.5;
+  box-sizing: border-box;
+  color: #333;
+}
+
+.form-input:focus {
+  border-color: #4CAF50;
+}
+
+/* 加载中样式 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx;
+}

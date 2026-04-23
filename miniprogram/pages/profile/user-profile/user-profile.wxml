@@ -1,0 +1,140 @@
+<!--pages/profile/user-profile/user-profile.wxml-->
+<view class="profile-container">
+  <view wx:if="{{loading}}" class="loading-container">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{profile}}" class="content-container">
+    <!-- 标题栏 -->
+    <view class="header-section">
+      <text class="section-title">用户画像</text>
+      <button class="refresh-btn" bindtap="reanalyzeProfile" size="mini">重新分析</button>
+    </view>
+
+    <!-- 统计信息 -->
+    <view class="stats-section">
+      <view class="stat-item">
+        <text class="stat-label">总记录数</text>
+        <text class="stat-value">{{profile.statistics.totalRecords || 0}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">偏好置信度</text>
+        <text class="stat-value">{{profile.statistics.preferenceConfidence || 0}}%</text>
+      </view>
+    </view>
+
+    <!-- 食材偏好 -->
+    <view class="section-card">
+      <text class="card-title">喜欢的食材</text>
+      <view class="ingredients-list">
+        <view wx:for="{{profile.ingredientPreferences.favorites}}" wx:key="index" wx:for-item="item" wx:for-index="ingredient" class="ingredient-tag">
+          <text class="ingredient-name">{{ingredient}}</text>
+          <text class="ingredient-score">({{item.score}}分)</text>
+        </view>
+        <view wx:if="{{!profile.ingredientPreferences.favorites || Object.keys(profile.ingredientPreferences.favorites).length === 0}}" class="empty-hint">
+          <text>暂无数据，继续记录餐食以生成偏好</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 口味偏好 -->
+    <view class="section-card">
+      <text class="card-title">口味偏好</text>
+      <view class="taste-list">
+        <view class="taste-item">
+          <text class="taste-label">甜</text>
+          <view class="taste-bar">
+            <view class="taste-fill" style="width: {{profile.tastePreferences.sweet}}%"></view>
+          </view>
+          <text class="taste-value">{{profile.tastePreferences.sweet}}%</text>
+        </view>
+        <view class="taste-item">
+          <text class="taste-label">咸</text>
+          <view class="taste-bar">
+            <view class="taste-fill" style="width: {{profile.tastePreferences.salty}}%"></view>
+          </view>
+          <text class="taste-value">{{profile.tastePreferences.salty}}%</text>
+        </view>
+        <view class="taste-item">
+          <text class="taste-label">辣</text>
+          <view class="taste-bar">
+            <view class="taste-fill" style="width: {{profile.tastePreferences.spicy}}%"></view>
+          </view>
+          <text class="taste-value">{{profile.tastePreferences.spicy}}%</text>
+        </view>
+        <view class="taste-item">
+          <text class="taste-label">酸</text>
+          <view class="taste-bar">
+            <view class="taste-fill" style="width: {{profile.tastePreferences.sour}}%"></view>
+          </view>
+          <text class="taste-value">{{profile.tastePreferences.sour}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 餐食类型偏好 -->
+    <view class="section-card">
+      <text class="card-title">餐食类型偏好</text>
+      <view class="meal-type-list">
+        <view class="meal-type-item">
+          <text class="meal-type-label">早餐</text>
+          <text class="meal-type-count">{{profile.mealTypePreferences.breakfast.count}}次</text>
+          <text class="meal-type-score">匹配度: {{profile.mealTypePreferences.breakfast.score}}%</text>
+        </view>
+        <view class="meal-type-item">
+          <text class="meal-type-label">午餐</text>
+          <text class="meal-type-count">{{profile.mealTypePreferences.lunch.count}}次</text>
+          <text class="meal-type-score">匹配度: {{profile.mealTypePreferences.lunch.score}}%</text>
+        </view>
+        <view class="meal-type-item">
+          <text class="meal-type-label">晚餐</text>
+          <text class="meal-type-count">{{profile.mealTypePreferences.dinner.count}}次</text>
+          <text class="meal-type-score">匹配度: {{profile.mealTypePreferences.dinner.score}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 营养需求 -->
+    <view class="section-card">
+      <text class="card-title">营养需求</text>
+      <view class="nutrition-list">
+        <view class="nutrition-item">
+          <text class="nutrition-label">平均卡路里</text>
+          <text class="nutrition-value">{{profile.nutritionNeeds.avgDailyCalories}} kcal</text>
+        </view>
+        <view class="nutrition-item">
+          <text class="nutrition-label">平均蛋白质</text>
+          <text class="nutrition-value">{{profile.nutritionNeeds.avgDailyProtein}} g</text>
+        </view>
+        <view class="nutrition-item">
+          <text class="nutrition-label">平均脂肪</text>
+          <text class="nutrition-value">{{profile.nutritionNeeds.avgDailyFat}} g</text>
+        </view>
+        <view class="nutrition-item">
+          <text class="nutrition-label">平均碳水</text>
+          <text class="nutrition-value">{{profile.nutritionNeeds.avgDailyCarbs}} g</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 反馈统计 -->
+    <view class="section-card">
+      <text class="card-title">反馈统计</text>
+      <view class="feedback-stats">
+        <view class="feedback-stat-item">
+          <text class="feedback-label">喜欢的餐食</text>
+          <text class="feedback-value">{{profile.feedbackHistory.likedMeals.length}}个</text>
+        </view>
+        <view class="feedback-stat-item">
+          <text class="feedback-label">不喜欢的餐食</text>
+          <text class="feedback-value">{{profile.feedbackHistory.dislikedMeals.length}}个</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-container">
+    <text class="empty-text">暂无用户画像数据</text>
+    <button class="analyze-btn" bindtap="reanalyzeProfile">开始分析</button>
+  </view>
+</view>

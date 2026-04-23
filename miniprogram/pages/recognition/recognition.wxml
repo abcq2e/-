@@ -1,0 +1,83 @@
+<!--pages/recognition/recognition.wxml-->
+<view class="recognition-container">
+  <view wx:if="{{loading}}" class="loading-container">
+    <text>识别中...</text>
+  </view>
+
+  <view wx:elif="{{recognitionResult}}" class="result-container">
+    <!-- 上部：识别结果区域 -->
+    <view class="result-section">
+      <view class="image-wrapper">
+        <image class="food-image" src="{{imagePath}}" mode="aspectFill" />
+      </view>
+      
+      <view class="food-info">
+        <view class="food-name">{{recognitionResult.foodName}}</view>
+        <view class="confidence" wx:if="{{recognitionResult.confidence && recognitionResult.confidence > 0}}">
+          识别置信度: {{confidencePercent}}%
+        </view>
+        
+        <view class="ingredients-box">
+          <text class="label">主要成分：</text>
+          <text class="content">{{ingredientsText}}</text>
+        </view>
+
+        <view class="nutrition-box">
+          <text class="label">营养成分：</text>
+          <view class="nutrition-row">
+            <view class="nutrition-item">
+              <view class="nutrition-value-unit">
+                <text class="nutrition-value">{{recognitionResult.calories}}</text>
+                <text class="nutrition-unit">kcal</text>
+              </view>
+              <text class="nutrition-name">卡路里</text>
+            </view>
+            <view class="nutrition-item">
+              <view class="nutrition-value-unit">
+                <text class="nutrition-value">{{recognitionResult.protein}}</text>
+                <text class="nutrition-unit">g</text>
+              </view>
+              <text class="nutrition-name">蛋白质</text>
+            </view>
+            <view class="nutrition-item">
+              <view class="nutrition-value-unit">
+                <text class="nutrition-value">{{recognitionResult.fat}}</text>
+                <text class="nutrition-unit">g</text>
+              </view>
+              <text class="nutrition-name">脂肪</text>
+            </view>
+            <view class="nutrition-item">
+              <view class="nutrition-value-unit">
+                <text class="nutrition-value">{{recognitionResult.carbs}}</text>
+                <text class="nutrition-unit">g</text>
+              </view>
+              <text class="nutrition-name">碳水</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 健康建议（按条展示，便于阅读专业化长文案） -->
+    <view class="advice-section">
+      <view class="section-title">健康建议</view>
+      <view class="advice-content">
+        <block wx:if="{{healthAdviceList && healthAdviceList.length > 0}}">
+          <view class="advice-item" wx:for="{{healthAdviceList}}" wx:key="index">
+            <text class="advice-text">{{item}}</text>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="advice-item">
+            <text class="advice-text">{{recognitionResult.healthAdvice || '暂无建议'}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-container">
+      <button class="save-btn" bindtap="saveRecord">保存记录</button>
+    </view>
+  </view>
+</view>

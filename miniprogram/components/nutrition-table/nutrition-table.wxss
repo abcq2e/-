@@ -1,0 +1,44 @@
+/* components/nutrition-table/nutrition-table.wxss */
+.nutrition-table {
+  background-color: #f8f8f8;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.table-header {
+  background-color: #4CAF50;
+  padding: 20rpx 24rpx;
+}
+
+.header-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.table-body {
+  padding: 20rpx;
+}
+
+.table-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #e0e0e0;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+}
